@@ -1,0 +1,26 @@
+# Archivos que NO deben entrar al contexto de construcción de la imagen
+
+# Control de versiones
+.git
+.gitignore
+
+# Credenciales y configuración local
+.env
+.env.example
+
+# Definición del ambiente y base de datos (no los necesita la imagen web)
+compose.yaml
+Dockerfile
+.dockerignore
+database/
+
+# Documentación
+README.md
+*.md
+
+# Archivos de sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

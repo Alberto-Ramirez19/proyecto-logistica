@@ -1,0 +1,21 @@
+# Variables de entorno con credenciales reales (solo se publica .env.example)
+.env
+*.env.local
+
+# Archivos de sistemas operativos
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores e IDE
+.vscode/
+.idea/
+*.swp
+
+# Registros y temporales
+*.log
+tmp/
+
+# Respaldos locales de base de datos
+*.sql.bak
+backup/

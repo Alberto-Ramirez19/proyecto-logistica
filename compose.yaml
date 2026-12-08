@@ -1,0 +1,73 @@
+# ------------------------------------------------------------------
+# Ambiente de desarrollo - Logística Integral Perú
+# Levantar:  docker compose up -d --build
+# ------------------------------------------------------------------
+name: proyecto-logistica
+
+services:
+
+  # Servidor web: Apache + PHP 8.4 (imagen personalizada)
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: logistica-web:1.0
+    container_name: web-logistica
+    ports:
+      - "${WEB_PORT:-8090}:80"
+    volumes:
+      # Bind Mount: los cambios en www/ se reflejan al instante en el contenedor
+      - ./www:/var/www/html
+    environment:
+      # PHP lee estas variables con getenv(); el host es el nombre del servicio en la red
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: ${MYSQL_DATABASE}
+      DB_USER: ${MYSQL_USER}
+      DB_PASSWORD: ${MYSQL_PASSWORD}
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - logistica-network
+    restart: unless-stopped
+
+  # Base de datos: MySQL 8.4
+  mysql:
+    image: mysql:8.4
+    container_name: mysql-logistica
+    ports:
+      - "${MYSQL_PORT:-3308}:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      TZ: America/Lima
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      # Volumen nombrado: los datos sobreviven a la eliminación del contenedor
+      - logistica-data:/var/lib/mysql
+      # Script de inicialización: solo se ejecuta cuando el volumen está vacío
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      # Se usa TCP (127.0.0.1) para que el chequeo falle mientras MySQL ejecuta init.sql
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - logistica-network
+    restart: unless-stopped
+
+networks:
+  logistica-network:
+    name: logistica-network
+    driver: bridge
+
+volumes:
+  logistica-data:
+    name: logistica-data

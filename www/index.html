@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Juan César Retuerto Ibañez">
+    <title>Logística Integral Perú | Sistema de gestión de envíos</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f1f4f8;
+            color: #1f2937;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        header { background: #0b3d91; color: #fff; padding: 28px 40px; }
+        header h1 { font-size: 1.9rem; }
+        header p  { opacity: .85; margin-top: 4px; }
+        main {
+            flex: 1;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 24px;
+        }
+        .card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 32px;
+            box-shadow: 0 2px 8px rgba(0,0,0,.08);
+        }
+        .card h2 { color: #0b3d91; margin-bottom: 12px; }
+        .card p  { line-height: 1.6; margin-bottom: 14px; }
+        ul { margin: 0 0 22px 20px; line-height: 1.8; }
+        .btn {
+            display: inline-block;
+            background: #f59e0b;
+            color: #1f2937;
+            font-weight: 600;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        .btn:hover { background: #d97706; color: #fff; }
+        footer { text-align: center; padding: 18px; color: #6b7280; font-size: .85rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Logística Integral Perú</h1>
+        <p>Sistema de gestión de envíos</p>
+    </header>
+
+    <main>
+        <section class="card">
+            <h2>Bienvenido al sistema</h2>
+            <p>
+                Logística Integral Perú distribuye mercancías a nivel nacional. Este sistema web
+                permite consultar y gestionar los envíos registrados por la empresa: cliente,
+                ruta de origen y destino, peso, costo, estado y fecha de cada envío.
+            </p>
+            <p>El ambiente se ejecuta íntegramente con Docker:</p>
+            <ul>
+                <li>Servidor web Apache + PHP 8.4 (imagen <strong>logistica-web:1.0</strong>).</li>
+                <li>Base de datos MySQL 8.4 con persistencia en el volumen <strong>logistica-data</strong>.</li>
+                <li>Comunicación entre servicios mediante la red <strong>logistica-network</strong>.</li>
+            </ul>
+            <a class="btn" href="envios.php">Consultar envíos &rarr;</a>
+        </section>
+    </main>
+
+    <footer>Logística Integral Perú &middot; Herramientas de Desarrollo &middot; 2026</footer>
+</body>
+</html>
